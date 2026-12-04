@@ -1,9 +1,7 @@
 package org.example.scheduledevelop.schedule.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.scheduledevelop.schedule.dto.CreateScheduleRequest;
-import org.example.scheduledevelop.schedule.dto.CreateScheduleResponse;
-import org.example.scheduledevelop.schedule.dto.GetScheduleResponse;
+import org.example.scheduledevelop.schedule.dto.*;
 import org.example.scheduledevelop.schedule.service.ScheduleService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,4 +29,8 @@ public class ScheduleController {
         return ResponseEntity.status(HttpStatus.OK).body(scheduleService.getOne(id));
     }
 
+    @PutMapping("/schedules/{id}")
+    public ResponseEntity<UpdateScheduleResponse> update(@PathVariable Long id, @RequestBody UpdateScheduleRequest request) {
+        return ResponseEntity.status(HttpStatus.OK).body(scheduleService.update(id, request));
+    }
 }

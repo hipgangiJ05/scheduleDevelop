@@ -31,4 +31,9 @@ public class Schedule {
         this.scheduleTitle = scheduleTitle;
         this.scheduleContent = scheduleContent;
     }
+
+    public void update(String scheduleTitle, String scheduleContent) {
+        this.scheduleTitle = scheduleTitle;
+        this.scheduleContent = scheduleContent;
+    }
 }

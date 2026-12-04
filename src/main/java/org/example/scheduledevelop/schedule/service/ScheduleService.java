@@ -1,9 +1,7 @@
 package org.example.scheduledevelop.schedule.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.scheduledevelop.schedule.dto.CreateScheduleRequest;
-import org.example.scheduledevelop.schedule.dto.CreateScheduleResponse;
-import org.example.scheduledevelop.schedule.dto.GetScheduleResponse;
+import org.example.scheduledevelop.schedule.dto.*;
 import org.example.scheduledevelop.schedule.entity.Schedule;
 import org.example.scheduledevelop.schedule.repository.ScheduleRepository;
 import org.springframework.data.domain.Sort;
@@ -45,6 +43,17 @@ public class ScheduleService {
         );
         return new GetScheduleResponse(
                 schedule.getId(), schedule.getUserName(), schedule.getScheduleTitle(), schedule.getScheduleContent(), schedule.getCreateAt(), schedule.getUpdateAt()
+        );
+    }
+
+    @Transactional
+    public UpdateScheduleResponse update(Long id, UpdateScheduleRequest request) {
+        Schedule schedule = scheduleRepository.findById(id).orElseThrow(
+                () -> new IllegalStateException("없는 일정입니다.")
+        );
+        schedule.update(request.getScheduleTitle(), request.getScheduleContent());
+        return new UpdateScheduleResponse(
+                schedule.getId(), schedule.getScheduleTitle(), schedule.getUpdateAt()
         );
     }
 }
