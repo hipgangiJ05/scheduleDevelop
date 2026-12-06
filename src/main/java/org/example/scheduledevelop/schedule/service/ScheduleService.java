@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import org.example.scheduledevelop.schedule.dto.*;
 import org.example.scheduledevelop.schedule.entity.Schedule;
 import org.example.scheduledevelop.schedule.repository.ScheduleRepository;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -48,12 +47,14 @@ public class ScheduleService {
 
     @Transactional
     public UpdateScheduleResponse update(Long id, UpdateScheduleRequest request) {
+        return null;
+    }
+
+    @Transactional
+    public void delete(Long id) {
         Schedule schedule = scheduleRepository.findById(id).orElseThrow(
                 () -> new IllegalStateException("없는 일정입니다.")
         );
-        schedule.update(request.getScheduleTitle(), request.getScheduleContent());
-        return new UpdateScheduleResponse(
-                schedule.getId(), schedule.getScheduleTitle(), schedule.getUpdateAt()
-        );
+        scheduleRepository.deleteById(id);
     }
 }
