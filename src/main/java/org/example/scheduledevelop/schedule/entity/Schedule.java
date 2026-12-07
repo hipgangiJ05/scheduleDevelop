@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.example.scheduledevelop.user.entity.User;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
@@ -16,7 +17,6 @@ import java.time.LocalDateTime;
 public class Schedule {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String userName;
     private String scheduleTitle;
     private String scheduleContent;
 
@@ -26,8 +26,12 @@ public class Schedule {
     @LastModifiedDate
     private LocalDateTime updateAt;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usesr_id", nullable = false)
+    private User user;
+
     public Schedule(String userName, String scheduleTitle, String scheduleContent) {
-        this.userName = userName;
+        this.user = user;
         this.scheduleTitle = scheduleTitle;
         this.scheduleContent = scheduleContent;
     }
