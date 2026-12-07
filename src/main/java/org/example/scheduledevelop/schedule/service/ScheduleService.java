@@ -47,6 +47,7 @@ public class ScheduleService {
 
     @Transactional
     public UpdateScheduleResponse update(Long id, UpdateScheduleRequest request) {
+        scheduleRepository.flush();
         return null;
     }
 

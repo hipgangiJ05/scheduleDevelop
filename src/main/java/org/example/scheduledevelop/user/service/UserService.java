@@ -15,6 +15,7 @@ import java.util.List;
 public class UserService {
     private final UserRepository userRepository;
 
+
     @Transactional
     public CreateUserResponse save(CreateUserRequest request) {
         User user = new User(request.getName(), request.getEmail());
@@ -47,6 +48,7 @@ public class UserService {
 
     @Transactional
     public UpdateUserResponse update(Long id, UpdateUserRequest request) {
+        userRepository.flush();
         return null;
     }
 
