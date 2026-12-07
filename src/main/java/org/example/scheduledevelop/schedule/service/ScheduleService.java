@@ -17,9 +17,9 @@ public class ScheduleService {
 
     @Transactional
     public CreateScheduleResponse save(CreateScheduleRequest request) {
-        Schedule schedule = new Schedule(request.getUserName(), request.getScheduleTitle(),  request.getScheduleContent());
+        Schedule schedule = new Schedule(request.getUser(), request.getScheduleTitle(),  request.getScheduleContent());
         Schedule savedSchedule = scheduleRepository.save(schedule);
-        return new CreateScheduleResponse(savedSchedule.getId(), savedSchedule.getUserName(), savedSchedule.getScheduleTitle(), savedSchedule.getScheduleContent(), savedSchedule.getCreateAt(), savedSchedule.getUpdateAt());
+        return new CreateScheduleResponse(savedSchedule.getId(), savedSchedule.getUser(), savedSchedule.getScheduleTitle(), savedSchedule.getScheduleContent(), savedSchedule.getCreateAt(), savedSchedule.getUpdateAt());
     }
 
     @Transactional(readOnly = true)
@@ -28,7 +28,7 @@ public class ScheduleService {
         List<GetScheduleResponse> dtos = new ArrayList<>();
         for (Schedule schedule : schedules) {
             GetScheduleResponse dto = new GetScheduleResponse(
-                    schedule.getId(), schedule.getUserName(), schedule.getScheduleTitle(), schedule.getScheduleContent(), schedule.getCreateAt(), schedule.getUpdateAt()
+                    schedule.getId(), schedule.getUser(), schedule.getScheduleTitle(), schedule.getScheduleContent(), schedule.getCreateAt(), schedule.getUpdateAt()
             );
             dtos.add(dto);
         }
@@ -41,7 +41,7 @@ public class ScheduleService {
                 () -> new IllegalStateException("없는 일정입니다.")
         );
         return new GetScheduleResponse(
-                schedule.getId(), schedule.getUserName(), schedule.getScheduleTitle(), schedule.getScheduleContent(), schedule.getCreateAt(), schedule.getUpdateAt()
+                schedule.getId(), schedule.getUser(), schedule.getScheduleTitle(), schedule.getScheduleContent(), schedule.getCreateAt(), schedule.getUpdateAt()
         );
     }
 

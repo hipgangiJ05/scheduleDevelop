@@ -25,18 +25,18 @@ public class ScheduleController {
     }
 
     @GetMapping("/user/{userId}/schedules/{schduleId}")
-    public ResponseEntity<GetScheduleResponse> findOne(@PathVariable Long id) {
-        return ResponseEntity.status(HttpStatus.OK).body(scheduleService.getOne(id));
+    public ResponseEntity<GetScheduleResponse> findOne(@PathVariable Long schduleId) {
+        return ResponseEntity.status(HttpStatus.OK).body(scheduleService.getOne(schduleId));
     }
 
     @PutMapping("/user/{userId}/schedules/{schduleId}")
-    public ResponseEntity<UpdateScheduleResponse> update(@PathVariable Long id, @RequestBody UpdateScheduleRequest request) {
-        return ResponseEntity.status(HttpStatus.OK).body(scheduleService.update(id, request));
+    public ResponseEntity<UpdateScheduleResponse> update(@PathVariable Long schduleId, @RequestBody UpdateScheduleRequest request) {
+            return ResponseEntity.status(HttpStatus.OK).body(scheduleService.update(schduleId, request));
     }
 
     @DeleteMapping("/user/{userId}/schedules/{schduleId}")
-    public ResponseEntity<Void> delete(@PathVariable Long id) {
-        scheduleService.delete(id);
+    public ResponseEntity<Void> delete(@PathVariable Long schduleId) {
+        scheduleService.delete(schduleId);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

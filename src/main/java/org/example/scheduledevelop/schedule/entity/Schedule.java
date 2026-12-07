@@ -30,7 +30,7 @@ public class Schedule {
     @JoinColumn(name = "usesr_id", nullable = false)
     private User user;
 
-    public Schedule(String userName, String scheduleTitle, String scheduleContent) {
+    public Schedule(User user, String scheduleTitle, String scheduleContent) {
         this.user = user;
         this.scheduleTitle = scheduleTitle;
         this.scheduleContent = scheduleContent;
