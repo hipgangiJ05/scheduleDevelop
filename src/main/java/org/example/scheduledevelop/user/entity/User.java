@@ -19,7 +19,6 @@ public class User {
     private String name;
     private String email;
 
-
     @CreatedDate
     @Column(updatable = false)
     private LocalDateTime createAt;

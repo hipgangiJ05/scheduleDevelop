@@ -14,27 +14,27 @@ import java.util.List;
 public class ScheduleController {
     private final ScheduleService scheduleService;
 
-    @PostMapping("/schedules")
+    @PostMapping("/user/{userId}/schedules")
     public ResponseEntity<CreateScheduleResponse> save(@RequestBody CreateScheduleRequest request){
-        return ResponseEntity.status(HttpStatus.OK).body(scheduleService.save(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(scheduleService.save(request));
     }
 
-    @GetMapping("/schedules")
+    @GetMapping("/user/{userId}/schedules")
     public ResponseEntity<List<GetScheduleResponse>> findAll() {
         return ResponseEntity.status(HttpStatus.OK).body(scheduleService.getAll());
     }
 
-    @GetMapping("/schedules/{id}")
+    @GetMapping("/user/{userId}/schedules/{schduleId}")
     public ResponseEntity<GetScheduleResponse> findOne(@PathVariable Long id) {
         return ResponseEntity.status(HttpStatus.OK).body(scheduleService.getOne(id));
     }
 
-    @PutMapping("/schedules/{id}")
+    @PutMapping("/user/{userId}/schedules/{schduleId}")
     public ResponseEntity<UpdateScheduleResponse> update(@PathVariable Long id, @RequestBody UpdateScheduleRequest request) {
         return ResponseEntity.status(HttpStatus.OK).body(scheduleService.update(id, request));
     }
 
-    @DeleteMapping("/schedules/{id}")
+    @DeleteMapping("/user/{userId}/schedules/{schduleId}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         scheduleService.delete(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();

@@ -24,17 +24,17 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.OK).body(userService.getAll());
     }
 
-    @GetMapping("/user/{id}")
+    @GetMapping("/user/{userId}")
     public ResponseEntity<GetUserResponse> findOne(@PathVariable Long id) {
         return ResponseEntity.status(HttpStatus.OK).body(userService.getOne(id));
     }
 
-    @PutMapping("/user/{id}")
+    @PutMapping("/user/{userId}")
     public ResponseEntity<UpdateUserResponse> update(@PathVariable Long id, @RequestBody UpdateUserRequest request) {
         return ResponseEntity.status(HttpStatus.OK).body(userService.update(id, request));
     }
 
-    @DeleteMapping("/user/{id}")
+    @DeleteMapping("/user/{userId}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         userService.delete(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
