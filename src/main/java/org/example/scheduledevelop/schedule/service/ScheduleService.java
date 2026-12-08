@@ -16,7 +16,7 @@ public class ScheduleService {
     private final ScheduleRepository scheduleRepository;
 
     @Transactional
-    public CreateScheduleResponse save(CreateScheduleRequest request) {
+    public CreateScheduleResponse save(CreateSchduleRequest request) {
         Schedule schedule = new Schedule(request.getUser(), request.getScheduleTitle(),  request.getScheduleContent());
         Schedule savedSchedule = scheduleRepository.save(schedule);
         return new CreateScheduleResponse(savedSchedule.getId(), savedSchedule.getUser(), savedSchedule.getScheduleTitle(), savedSchedule.getScheduleContent(), savedSchedule.getCreateAt(), savedSchedule.getUpdateAt());
@@ -47,8 +47,13 @@ public class ScheduleService {
 
     @Transactional
     public UpdateScheduleResponse update(Long id, UpdateScheduleRequest request) {
+        Schedule schedule = scheduleRepository.findById(id).orElseThrow(
+                () -> new IllegalStateException("존재하지 않는 일정입니다.")
+        );
+        schedule.update(request.getScheduleTitle(),  request.getScheduleContent());
+
         scheduleRepository.flush();
-        return null;
+        return new UpdateScheduleResponse(schedule.getId(), schedule.getScheduleTitle(), schedule.getUpdateAt());
     }
 
     @Transactional

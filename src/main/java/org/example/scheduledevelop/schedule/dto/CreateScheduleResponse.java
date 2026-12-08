@@ -1,8 +1,6 @@
 package org.example.scheduledevelop.schedule.dto;
 
 import lombok.Getter;
-import org.example.scheduledevelop.schedule.controller.ScheduleController;
-import org.example.scheduledevelop.schedule.entity.Schedule;
 import org.example.scheduledevelop.user.entity.User;
 
 import java.time.LocalDateTime;

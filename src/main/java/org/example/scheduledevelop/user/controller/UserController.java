@@ -1,5 +1,7 @@
 package org.example.scheduledevelop.user.controller;
 
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.scheduledevelop.user.dto.*;
 import org.example.scheduledevelop.user.service.UserService;
@@ -14,9 +16,27 @@ import java.util.List;
 public class UserController {
     private final UserService userService;
 
-    @PostMapping("/user")
-    public ResponseEntity<CreateUserResponse> save(@RequestBody CreateUserRequest request){
-        return ResponseEntity.status(HttpStatus.OK).body(userService.save(request));
+    @PostMapping("/signup")
+    public ResponseEntity<SignupUserResponse> signup(@Valid @RequestBody SignupUserRequest request){
+        return ResponseEntity.status(HttpStatus.OK).body(userService.signup(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<Void> login(@Valid @RequestBody LoginRequest request, HttpSession session) {
+        SessionUser sessionUser = userService.login(request);
+
+        session.setAttribute("loginUser", sessionUser);
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(@SessionAttribute(name = "loginUser", required = false) SessionUser sessionUser, HttpSession session) {
+        if (sessionUser == null) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        session.invalidate();
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     @GetMapping("/user")

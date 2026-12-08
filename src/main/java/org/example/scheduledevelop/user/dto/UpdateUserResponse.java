@@ -11,7 +11,7 @@ public class UpdateUserResponse {
     private final String email;
     private final LocalDateTime updateAt;
 
-    public UpdateUserResponse(Long id, String name, String email, LocalDateTime updateAt) {
+    public UpdateUserResponse(Long id, String name, String email,LocalDateTime updateAt) {
         this.id = id;
         this.name = name;
         this.email = email;

@@ -15,7 +15,7 @@ public class ScheduleController {
     private final ScheduleService scheduleService;
 
     @PostMapping("/user/{userId}/schedules")
-    public ResponseEntity<CreateScheduleResponse> save(@RequestBody CreateScheduleRequest request){
+    public ResponseEntity<CreateScheduleResponse> save(@RequestBody CreateSchduleRequest request){
         return ResponseEntity.status(HttpStatus.CREATED).body(scheduleService.save(request));
     }
 

@@ -20,6 +20,7 @@ public class User {
     private Long id;
     private String name;
     private String email;
+    private String password;
 
     @CreatedDate
     @Column(updatable = false)
@@ -27,9 +28,10 @@ public class User {
     @LastModifiedDate
     private LocalDateTime updateAt;
 
-    public User(String name, String email) {
+    public User(String name, String email, String password) {
         this.name = name;
         this.email = email;
+        this.password = password;
     }
 
     public void update(String email) {
